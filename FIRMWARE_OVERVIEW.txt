@@ -1,0 +1,14 @@
+*******************************************
+MSP430 Multi-Modal Embedded Radar & Optical Tracking System
+Submitted by: Matty Rotman and Hagai Josef
+*******************************************
+
+header\api.h - Declares the application-facing API, exposing object detector, telemeter, light scan, and script control entry points plus shared globals.
+header\app.h - Provides application-level constants, enums, and helper macros that keep UI states and mode enumerations consistent across modules.
+header\bsp_msp430x2xx.h - Captures MCU pin mappings, timer aliases, and peripheral register macros tailored for the MSP430G2553 hardware profile.
+header\halGPIO.h - Publishes hardware abstraction prototypes, interrupt signatures, and embedded flash filesystem definitions shared throughout the firmware.
+
+source\api.c - Drives the system state machine: orchestrates sensor routines, file mode directory transfers, script opcodes, and flash filesystem operations.
+source\bsp.c - Initializes board clocks, ports, and low-level peripherals, acting as the glue between raw hardware definitions and the HAL routines.
+source\halGPIO.c - Implements GPIO/ADC/UART/Timer handlers, ISR logic, and flash read/write utilities that power telemetry, LDR sensing, and file transfers.
+source\main.c - Houses the firmware entry point, bringing up the system, invoking filesystem init, and looping through the application state machine.
